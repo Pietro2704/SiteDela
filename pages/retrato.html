@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nós, em números ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/retrato.css">
+    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
+</head>
+
+<body>
+
+    <a class="voltar" href="../index.html">← Voltar ao início</a>
+
+    <!-- =========================
+         TÍTULO
+    ========================= -->
+
+    <header class="titulo">
+        <h1>Nós, em números ❤️</h1>
+        <p>Não é tinta, não é pixel: somos nós, feitos de números.</p>
+    </header>
+
+    <!-- =========================
+         RETRATO DE NÚMEROS
+         As fotos são as mesmas de assets/img/fotos/
+         (a lista fica no começo de assets/js/retrato.js).
+         Clique em "Próxima foto" e os dígitos voam
+         de um momento pro outro.
+    ========================= -->
+
+    <main class="retrato">
+        <div class="palco">
+            <canvas id="palco-canvas" aria-label="Retrato formado por milhares de dígitos animados"></canvas>
+            <p class="legenda" id="legenda" aria-live="polite"></p>
+        </div>
+
+        <div class="controles">
+            <button class="btn" id="anterior" type="button">← Anterior</button>
+            <span class="contador" id="contador" aria-live="polite">Foto 1 de 11</span>
+            <button class="btn destaque" id="proxima" type="button">Próxima foto →</button>
+        </div>
+
+        <div class="pontos" id="pontos" role="tablist" aria-label="Escolher foto"></div>
+
+        <div class="acoes">
+            <button class="btn fantasma" id="replay" type="button">↻ Ver de novo</button>
+            <label class="interruptor">
+                <input type="checkbox" id="autoplay">
+                <span>Passar sozinho</span>
+            </label>
+        </div>
+
+        <p class="dica">Passa o dedo ou o mouse por cima pra espalhar os números — eles sempre voltam pra nós. 💕</p>
+
+        <!-- Ajustes escondidos: a página abre limpa, quem quiser mexe -->
+        <details class="ajustes">
+            <summary>Ajustes</summary>
+            <div class="ajustes-grade">
+                <label>
+                    Densidade
+                    <input type="range" id="densidade" min="60" max="150" value="105">
+                </label>
+                <label>
+                    Contraste
+                    <input type="range" id="contraste" min="60" max="220" value="135">
+                </label>
+                <label>
+                    Corte do escuro
+                    <input type="range" id="corte" min="0" max="45" value="7">
+                </label>
+                <label>
+                    Modo
+                    <select id="modo">
+                        <option value="numeros" selected>Números</option>
+                        <option value="pontos">Pontos</option>
+                        <option value="ascii">ASCII</option>
+                    </select>
+                </label>
+                <label class="interruptor">
+                    <input type="checkbox" id="cor-original">
+                    <span>Cor original</span>
+                </label>
+                <label class="interruptor">
+                    <input type="checkbox" id="zoom" checked>
+                    <span>Zoom lento</span>
+                </label>
+            </div>
+        </details>
+    </main>
+
+    <script src="../assets/js/retrato.js"></script>
+</body>
+
+</html>
